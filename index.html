@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Buenos días 💛</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family:Georgia, serif;
+  background:linear-gradient(135deg,#ffe6f0,#fff1c1);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* 💖 LLUVIA DE CORAZONES */
+.corazon{
+  position:absolute;
+  color:rgba(255,105,180,0.6);
+  font-size:20px;
+  animation:caer linear infinite;
+}
+
+@keyframes caer{
+  0%{transform:translateY(-10vh);opacity:1;}
+  100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* 💌 CAJA */
+.caja{
+  background:white;
+  padding:40px;
+  border-radius:30px;
+  max-width:600px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(255,0,100,0.3);
+  z-index:2;
+}
+
+h1{color:#ff4d88;font-size:38px;}
+p{font-size:20px;color:#5a0033;line-height:1.6;}
+
+/* ❤️ CORAZÓN */
+.latido{
+  font-size:60px;
+  margin-top:20px;
+  animation:latir 1.2s infinite;
+}
+
+@keyframes latir{
+  0%{transform:scale(1);}
+  25%{transform:scale(1.2);}
+  50%{transform:scale(1);}
+  75%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 AUTOPLAY SILENCIOSO -->
+<audio id="musica" autoplay loop muted>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="caja">
+  <h1>☀️ Buenos días</h1>
+  <p id="mensaje"></p>
+  <div class="latido">❤️</div>
+</div>
+
+<script>
+// 💌 MENSAJES
+const mensajes=[
+ "Buenos días 💛 Que hoy el sol te abrace suave y recuerdes que alguien piensa en ti desde el primer momento del día.",
+  "Despierta con calma ☀️ Hoy es una nueva oportunidad para sonreír, respirar y saber que eres muy amada.",
+  "Buenos días 💫 Que tu café sea caliente, tu sonrisa sincera y tu corazón ligero.",
+  "Hoy no olvides esto: eres importante, eres suficiente y haces el mundo más bonito 🌷",
+  "Buenos días amor 💛 Que cada paso de hoy te acerque a lo que sueñas y a lo que mereces.",
+  "Que este día te trate bonito ☀️ y si no lo hace, recuerda que aquí estoy para ti.",
+  "Buenos días 🌼 Respira profundo, sonríe despacio y empieza el día con paz en el corazón."
+];
+
+const hoy=new Date();
+document.getElementById("mensaje").innerText =
+mensajes[hoy.getDate()%mensajes.length];
+
+// 💖 CORAZONES
+for(let i=0;i<45;i++){
+  let h=document.createElement("div");
+  h.className="corazon";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+}
+
+// 🎵 ACTIVAR AUDIO AL PRIMER TOQUE EN CUALQUIER LADO
+document.body.addEventListener("click",()=>{
+  const audio=document.getElementById("musica");
+  audio.muted=false;
+  audio.play();
+},{once:true});
+</script>
+
+</body>
+</html>
